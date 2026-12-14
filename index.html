@@ -1,1 +1,188 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Bellux Salão de Beleza | Niterói (prévia)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#17130c;--mut:#6b6253;--ln:#e4dccb;--ouro:#8a6516}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a07;--card:#18140e;--tx:#f7f1e3;--mut:#b0a58e;--ln:#342c1d;--ouro:#e0b85a}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.55 Jost,Arial,sans-serif;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;line-height:1.05}
+h2{font-size:36px;margin-bottom:6px}
+.demo{background:#ffd84d;color:#111;text-align:center;font-size:13px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}
+.hero{position:relative;min-height:88vh;background:radial-gradient(circle at 75% 30%,#3b2b0d,#080603 65%);color:#fbf5e6;display:flex;align-items:flex-end;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero div{position:relative;padding:30px 22px 44px;text-shadow:0 2px 16px #000}
+h1{font-size:clamp(70px,23vw,150px);font-weight:800;background:linear-gradient(100deg,#9c7425,#ffe9a8,#c9992f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero p{max-width:28ch;margin:8px 0 22px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:15px 26px;font:700 16px Jost,sans-serif;background:linear-gradient(100deg,#c9992f,#f6dc8e,#c9992f);color:#1a1305;text-decoration:none;text-align:center;cursor:pointer}
+section{max-width:720px;margin:auto;padding:46px 20px 0}
+.sub{color:var(--mut);margin-bottom:18px}
+.palco{height:320px;perspective:900px;display:grid;place-items:center;touch-action:pan-y}
+.anel{position:relative;width:190px;height:260px;transform-style:preserve-3d;transition:transform .7s}
+.face{position:absolute;inset:0;border-radius:24px;border:1px solid #c9992f;background:linear-gradient(160deg,#2c2310,#0b0906);color:#fbf5e6;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;font:800 25px/1.1 "Bodoni Moda",serif;backface-visibility:hidden;cursor:pointer}
+.face small{font:400 14px Jost,sans-serif;margin-top:10px;color:#e8d9b0}
+.setas{display:flex;justify-content:center;gap:12px}
+.chip{border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:11px 16px;font:500 15px Jost,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:var(--bg)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;perspective:800px}
+.foto{aspect-ratio:3/4;border-radius:20px;background:linear-gradient(150deg,#e8c976,#5b4316 55%,#17120a);background-size:cover;background-position:center;transition:transform .2s;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;text-shadow:0 1px 8px #000}
+.ba{position:relative;height:420px;border-radius:24px;overflow:hidden;--p:50%}
+.ba span{position:absolute;inset:0;background-size:cover;background-position:center}
+.ba .d{background-image:url(depois.jpg),repeating-linear-gradient(100deg,#f4d789,#a97c25 14px,#ffe9ad 26px)}
+.ba .a{background-image:url(antes.jpg),repeating-linear-gradient(100deg,#6d5c45,#342a1d 9px,#56483a 17px);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba input{position:absolute;inset:0;width:100%;opacity:0}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:28px;padding:20px}
+.box h3{font-size:16px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#nome{width:100%;margin:20px 0 12px;padding:15px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:16px Jost,sans-serif}
+.box .btn{width:100%}
+#erro{color:#d9534f;font-weight:700}
+iframe{width:100%;height:260px;border:0;border-radius:24px;margin-bottom:14px}
+a.link{color:var(--ouro);font-weight:700;margin-right:18px}
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:8px;max-width:520px;margin:auto;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:7px}
+.barra .btn{flex:1}
+.barra .zap{background:#11804a;color:#fff}
+</style>
+</head>
+<body>
+<div class="demo">Prévia demonstrativa da RD Digital. Não é o site oficial.</div>
+<header class="hero">
+  <canvas id="tela3d" aria-hidden="true"></canvas>
+  <div><h1>Bellux</h1><p>Beleza e cuidado no Centro de Niterói. Nota 5,0 em 241 avaliações no Google.</p><a class="btn" href="#agendar">Reservar meu horário</a></div>
+</header>
+
+<section>
+  <h2>Nossos serviços</h2><p class="sub">Gire e toque para escolher.</p>
+  <div class="palco" id="palco"><div class="anel" id="anel"></div></div>
+  <div class="setas"><button class="chip" id="ant">Anterior</button><button class="chip" id="prox">Próximo</button></div>
+</section>
+
+<section>
+  <h2>Transformações</h2><p class="sub">Arraste para comparar.</p>
+  <div class="ba" id="ba"><span class="d"></span><span class="a"></span><i></i><input type="range" aria-label="Antes e depois" oninput="ba.style.setProperty('--p',this.value+'%')"></div>
+</section>
+
+<section>
+  <h2>Galeria</h2><p class="sub">Loiros, cachos, lisos e unhas.</p>
+  <div class="fotos">
+    <div class="foto" style="background-image:url(foto1.jpg),linear-gradient(150deg,#f4dc97,#6b4f1a)">Loiros</div>
+    <div class="foto" style="background-image:url(foto2.jpg),linear-gradient(150deg,#b4462f,#2a0d08)">Cachos e cor</div>
+    <div class="foto" style="background-image:url(foto3.jpg),linear-gradient(150deg,#8a7355,#1b140c)">Lisos</div>
+    <div class="foto" style="background-image:url(foto4.jpg),linear-gradient(150deg,#d99a9a,#4a1e28)">Unhas</div>
+  </div>
+</section>
+
+<section id="agendar">
+  <h2>Agende agora</h2><p class="sub">Valores de R$ 50 a R$ 350, confirmados no WhatsApp. Química e luzes podem levar algumas horas.</p>
+  <div class="box">
+    <h3>Serviço</h3><div class="chips" id="serv"></div>
+    <h3>Dia</h3><div class="chips" id="dias"></div>
+    <h3>Horário</h3><div class="chips" id="horas"></div>
+    <input id="nome" placeholder="Seu nome" aria-label="Seu nome">
+    <p id="erro" role="alert"></p>
+    <button class="btn" id="ok">Pedir horário no WhatsApp</button>
+  </div>
+</section>
+
+<section>
+  <h2>Onde estamos</h2><p class="sub">R. Aurelino Leal, 67, Centro, Niterói. Segunda e sábado das 9h às 17h, terça a sexta das 9h às 20h.</p>
+  <iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=Bellux%20sal%C3%A3o%20Aurelino%20Leal%2067%20Niter%C3%B3i&output=embed"></iframe>
+  <a class="link" href="https://instagram.com/belluxsalao" target="_blank" rel="noopener">@belluxsalao</a>
+</section>
+
+<div class="barra">
+  <a class="btn zap" href="https://wa.me/5521973049970" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#agendar">Agendar</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const servicos=[["Corte","Formato pensado para o seu rosto"],["Luzes e loiros","Iluminado, mechas e loiro"],["Progressiva","Alinhamento dos fios"],["Tratamento capilar","Reconstrução e hidratação"],["Unhas","Manicure e banho de gel"]];
+const sel=new Set();let dia,hora,giro=0;
+
+servicos.forEach(([n,d],i)=>{
+  const b=document.createElement("button");b.className="face";b.innerHTML=n+"<small>"+d+". Toque para reservar.</small>";
+  b.style.transform=`rotateY(${i*72}deg) translateZ(160px)`;
+  b.onclick=()=>{sel.add(n);tela();$("agendar").scrollIntoView()};
+  $("anel").append(b);
+});
+const girar=p=>{giro+=p;$("anel").style.transform=`translateZ(-160px) rotateY(${giro*-72}deg)`};
+girar(0);
+$("ant").onclick=()=>girar(-1);$("prox").onclick=()=>girar(1);
+let x0;
+$("palco").onpointerdown=e=>x0=e.clientX;
+$("palco").onpointerup=e=>{const d=e.clientX-x0;if(Math.abs(d)>40)girar(d<0?1:-1)};
+
+document.querySelectorAll(".foto").forEach(f=>{
+  f.onpointermove=e=>{const r=f.getBoundingClientRect();f.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg)`};
+  f.onpointerleave=()=>f.style.transform="";
+});
+
+const agora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+const fim=d=>d.getDay()===0?0:(d.getDay()===1||d.getDay()===6)?17:20;
+const horas=d=>{const l=[];for(let h=9;h<fim(d);h++)if(d.toDateString()!==agora.toDateString()||h>agora.getHours())l.push(h+":00");return l};
+const dias=[];
+for(let i=0;dias.length<6;i++){const d=new Date(agora);d.setDate(d.getDate()+i);if(horas(d).length)dias.push(d)}
+function chips(id,itens,ativo,acao){
+  $(id).replaceChildren(...itens.map(([t,v])=>{
+    const b=document.createElement("button");b.className="chip";b.textContent=t;
+    b.setAttribute("aria-pressed",ativo(v));b.onclick=()=>{acao(v);tela()};return b}));
+}
+function tela(){
+  chips("serv",servicos.map(s=>[s[0],s[0]]),v=>sel.has(v),v=>sel.has(v)?sel.delete(v):sel.add(v));
+  chips("dias",dias.map(d=>[d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}),d]),v=>v===dia,v=>{dia=v;hora=null});
+  if(dia)chips("horas",horas(dia).map(h=>[h,h]),v=>v===hora,v=>hora=v);
+  else $("horas").textContent="Escolha um dia primeiro.";
+  $("erro").textContent="";
+}
+$("ok").onclick=()=>{
+  if(!sel.size||!dia||!hora){$("erro").textContent="Escolha serviço, dia e horário.";return}
+  const m=`Olá! Sou ${$("nome").value||"cliente do site"}. Quero ${[...sel].join(" + ")} em ${dia.toLocaleDateString("pt-BR")} às ${hora}.`;
+  window.open("https://wa.me/5521973049970?text="+encodeURIComponent(m),"_blank");
+};
+tela();
+
+if(window.THREE)try{
+  const c=$("tela3d"),r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=10;
+  const fios=[],N=60;
+  for(let i=0;i<240;i++){
+    const g=new THREE.BufferGeometry();
+    g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(N*3),3));
+    const m=new THREE.LineBasicMaterial({color:new THREE.Color().setHSL(.11,.7,.3+Math.random()*.45),transparent:true,opacity:.7});
+    cena.add(new THREE.Line(g,m));
+    fios.push({g,x:(Math.random()-.5)*2.4,z:(Math.random()-.5)*2,f:Math.random()});
+  }
+  let mx=0,alvo=0;
+  c.parentElement.onpointermove=e=>alvo=(e.clientX/innerWidth-.5)*5;
+  const medir=()=>{r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()};
+  addEventListener("resize",medir);medir();
+  const parado=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  (function anima(ms=0){
+    const t=ms/1000;mx+=(alvo-mx)*.05;
+    for(const s of fios){
+      const p=s.g.attributes.position;
+      for(let j=0;j<N;j++){
+        const k=j/(N-1);
+        p.setXYZ(j,1+s.x*(.5+k)+Math.sin(k*6-t*1.3+s.f)*k*1.1+mx*k*k,5.5-k*10,s.z+Math.cos(k*5-t+s.f*2)*.7);
+      }
+      p.needsUpdate=true;
+    }
+    cena.rotation.y=Math.sin(t*.25)*.25;
+    r.render(cena,cam);
+    if(!parado)requestAnimationFrame(anima);
+  })();
+}catch(e){}
+</script>
+</body>
+</html>
